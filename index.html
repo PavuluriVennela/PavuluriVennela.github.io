@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of a Computer Science Engineering student aspiring to become an AI Engineer." />
+  <title>Vennela Pavuluri | AI Engineer in Progress</title>
+  <style>
+    :root {
+      --bg: #0b0a12;
+      --surface: rgba(255,255,255,.055);
+      --surface-strong: rgba(255,255,255,.09);
+      --text: #f7f3ff;
+      --muted: #aaa2bd;
+      --accent: #b69aff;
+      --accent-2: #76e4d2;
+      --line: rgba(255,255,255,.12);
+      --shadow: 0 22px 70px rgba(0,0,0,.28);
+      --radius: 22px;
+    }
+    body.light {
+      --bg: #f7f4fc;
+      --surface: rgba(255,255,255,.78);
+      --surface-strong: #fff;
+      --text: #201a2c;
+      --muted: #6d647b;
+      --accent: #7954c7;
+      --accent-2: #168f80;
+      --line: rgba(40,25,65,.13);
+      --shadow: 0 20px 55px rgba(54,35,86,.10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6; transition: background .3s, color .3s;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .ambient {
+      position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(151,112,255,.18), transparent 30%),
+        radial-gradient(circle at 88% 35%, rgba(73,218,194,.10), transparent 28%),
+        radial-gradient(circle at 50% 100%, rgba(151,112,255,.09), transparent 35%);
+    }
+    .ambient::after {
+      content:""; position:absolute; inset:0; opacity:.12;
+      background-image: radial-gradient(var(--muted) .6px, transparent .6px);
+      background-size: 24px 24px;
+    }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    nav {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px);
+      background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { min-height: 72px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { font-weight: 850; letter-spacing: -.05em; font-size: 1.15rem; }
+    .brand span { color: var(--accent); }
+    .nav-links { display:flex; align-items:center; gap:25px; color:var(--muted); font-size:.9rem; }
+    .nav-links a:hover { color:var(--text); }
+    .theme-btn, .menu-btn {
+      border:1px solid var(--line); background:var(--surface); color:var(--text);
+      border-radius:999px; padding:9px 13px; cursor:pointer;
+    }
+    .menu-btn { display:none; }
+    .hero { min-height: 690px; display:grid; grid-template-columns: 1.3fr .7fr; align-items:center; gap:55px; padding:90px 0 75px; }
+    .eyebrow { color:var(--accent-2); font-size:.78rem; text-transform:uppercase; letter-spacing:.18em; font-weight:800; }
+    h1 { font-size:clamp(3rem, 7vw, 5.8rem); line-height:.99; letter-spacing:-.075em; margin:20px 0 24px; }
+    .gradient { background:linear-gradient(100deg,var(--accent),var(--accent-2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .hero-copy { color:var(--muted); font-size:1.12rem; max-width:620px; }
+    .typed-line { min-height:32px; color:var(--accent); font-weight:700; margin:20px 0 26px; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; border-radius:999px; padding:12px 19px; font-weight:750; border:1px solid var(--line); cursor:pointer; transition:transform .2s, filter .2s; }
+    .btn:hover { transform:translateY(-3px); filter:brightness(1.08); }
+    .primary { background:linear-gradient(110deg,var(--accent),#9275e8); color:#160f25; border:0; }
+    .secondary { background:var(--surface); color:var(--text); }
+    .hero-card {
+      position:relative; border:1px solid var(--line); border-radius:30px; padding:28px;
+      background:linear-gradient(145deg,var(--surface-strong),var(--surface)); box-shadow:var(--shadow);
+      transform:rotate(2deg);
+    }
+    .hero-card::before { content:""; position:absolute; width:120px; height:120px; border-radius:50%; background:var(--accent); filter:blur(75px); opacity:.35; right:-20px; top:-20px; }
+    .avatar { width:90px; height:90px; border-radius:26px; display:grid; place-items:center; font-size:2.2rem; font-weight:900; color:#1c1430; background:linear-gradient(135deg,var(--accent),var(--accent-2)); margin-bottom:25px; }
+    .mini-label { color:var(--muted); font-size:.75rem; text-transform:uppercase; letter-spacing:.13em; }
+    .hero-card h2 { font-size:1.55rem; line-height:1.2; margin:8px 0 12px; }
+    .stat-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:24px; }
+    .stat { border:1px solid var(--line); border-radius:16px; padding:14px; background:var(--surface); }
+    .stat strong { display:block; font-size:1.35rem; }
+    .stat span { color:var(--muted); font-size:.78rem; }
+    section { padding:80px 0; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:25px; margin-bottom:30px; }
+    .section-kicker { color:var(--accent-2); font-size:.76rem; letter-spacing:.17em; text-transform:uppercase; font-weight:800; }
+    h2.section-title { font-size:clamp(2rem,4vw,3.1rem); letter-spacing:-.06em; margin:8px 0 0; line-height:1.1; }
+    .section-intro { max-width:460px; color:var(--muted); margin:0; }
+    .about-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:22px; }
+    .panel { border:1px solid var(--line); border-radius:var(--radius); padding:26px; background:var(--surface); box-shadow:var(--shadow); }
+    .panel p { color:var(--muted); margin:0 0 14px; }
+    .facts { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .fact { padding:16px; border:1px solid var(--line); border-radius:16px; }
+    .fact b { display:block; font-size:1.05rem; }
+    .fact small { color:var(--muted); }
+    .skill-groups { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .skill-group h3 { margin:0 0 15px; font-size:1.05rem; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; }
+    .chip { border:1px solid var(--line); background:var(--surface-strong); border-radius:999px; padding:7px 11px; font-size:.82rem; color:var(--muted); }
+    .project-tools { display:flex; flex-wrap:wrap; gap:9px; margin-bottom:22px; }
+    .filter { border:1px solid var(--line); border-radius:999px; padding:8px 14px; color:var(--muted); background:var(--surface); cursor:pointer; }
+    .filter.active { color:#171021; background:var(--accent); border-color:transparent; font-weight:800; }
+    .projects { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+    .project { border:1px solid var(--line); background:var(--surface); border-radius:var(--radius); padding:24px; transition:transform .22s,border-color .22s; }
+    .project:hover { transform:translateY(-5px); border-color:var(--accent); }
+    .project-top { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .project-icon { width:45px; height:45px; display:grid; place-items:center; border-radius:14px; background:var(--surface-strong); font-size:1.35rem; }
+    .project-type { color:var(--accent-2); font-size:.72rem; text-transform:uppercase; letter-spacing:.12em; font-weight:800; }
+    .project h3 { margin:17px 0 8px; font-size:1.3rem; }
+    .project p { color:var(--muted); margin:0 0 17px; font-size:.94rem; }
+    .project .chips { margin-bottom:20px; }
+    .details-btn { background:none; color:var(--accent); border:0; padding:0; font-weight:800; cursor:pointer; }
+    .timeline { border-left:1px solid var(--line); margin-left:8px; padding-left:27px; display:grid; gap:24px; }
+    .timeline-item { position:relative; }
+    .timeline-item::before { content:""; position:absolute; left:-34px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 18%,transparent); }
+    .timeline-item h3 { margin:0 0 5px; }
+    .timeline-item p { color:var(--muted); margin:0; }
+    .contact-box { text-align:center; padding:55px 28px; border:1px solid var(--line); border-radius:30px; background:linear-gradient(135deg,var(--surface-strong),var(--surface)); }
+    .contact-box p { color:var(--muted); max-width:560px; margin:15px auto 25px; }
+    footer { padding:30px 0 45px; color:var(--muted); font-size:.84rem; display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
+    .socials { display:flex; gap:18px; }
+    .socials a:hover { color:var(--accent); }
+    .modal-backdrop { position:fixed; inset:0; background:rgba(5,4,10,.72); backdrop-filter:blur(8px); display:none; place-items:center; padding:20px; z-index:50; }
+    .modal-backdrop.show { display:grid; }
+    .modal { width:min(560px,100%); border:1px solid var(--line); border-radius:24px; padding:28px; background:var(--bg); box-shadow:var(--shadow); }
+    .modal-head { display:flex; align-items:center; justify-content:space-between; gap:15px; }
+    .modal h3 { font-size:1.5rem; margin:0; }
+    .close { border:1px solid var(--line); background:var(--surface); color:var(--text); width:36px; height:36px; border-radius:50%; cursor:pointer; }
+    .modal p, .modal li { color:var(--muted); }
+    .reveal { opacity:0; transform:translateY(22px); transition:opacity .65s,transform .65s; }
+    .reveal.visible { opacity:1; transform:none; }
+    @media(max-width:800px) {
+      .hero { grid-template-columns:1fr; min-height:auto; padding-top:75px; gap:35px; }
+      .hero-card { max-width:460px; transform:none; }
+      .about-grid { grid-template-columns:1fr; }
+      .skill-groups { grid-template-columns:1fr 1fr; }
+      .section-head { align-items:start; flex-direction:column; }
+    }
+    @media(max-width:600px) {
+      .wrap { width:min(100% - 30px,1120px); }
+      .nav-links { display:none; position:absolute; top:72px; left:0; right:0; padding:18px 22px; background:var(--bg); border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; }
+      .nav-links.open { display:flex; }
+      .menu-btn { display:inline-flex; }
+      .nav-actions { display:flex; gap:8px; }
+      .projects,.skill-groups { grid-template-columns:1fr; }
+      section { padding:62px 0; }
+      .facts { grid-template-columns:1fr 1fr; }
+      h1 { font-size:3.3rem; }
+      footer { flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient"></div>
+  <nav>
+    <div class="wrap nav-inner">
+      <a class="brand" href="#home">YOUR<span>.</span>PORTFOLIO</a>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">☼</button>
+        <button class="menu-btn" id="menuToggle" aria-label="Open navigation">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow">Computer Science Engineering · Class of 2028</div>
+        <h1>Building ideas<br />into <span class="gradient">intelligent</span><br />experiences.</h1>
+        <p class="hero-copy">Hi, I'm <strong>Vennela Pavuluri</strong> — a third-year B.Tech CSE student exploring the world of Artificial Intelligence, machine learning, and thoughtful software development.</p>
+        <div class="typed-line">I'm focused on <span id="typedText">Artificial Intelligence</span><span class="gradient">_</span></div>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore my work <span>↗</span></a>
+          <a class="btn secondary" href="#contact">Let's connect</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="avatar">VP</div>
+        <div class="mini-label">Currently learning & building</div>
+        <h2>Curious mind.<br /><span class="gradient">Builder's mindset.</span></h2>
+        <p style="color:var(--muted);margin:0">Turning foundations in computer science into practical AI-powered projects, one experiment at a time.</p>
+        <div class="stat-row">
+          <div class="stat"><strong>8.27</strong><span>Current CGPA</span></div>
+          <div class="stat"><strong>2028</strong><span>Graduating year</span></div>
+        </div>
+      </aside>
+    </header>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="section-kicker">A little about me</div><h2 class="section-title">Learning with purpose.</h2></div>
+          <p class="section-intro">I enjoy connecting technical concepts with real-world problems and creating projects that can make everyday tasks easier.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel reveal">
+            <p>I'm pursuing a B.Tech in Computer Science and Engineering, with a growing focus on AI engineering. My learning path includes strengthening programming fundamentals, understanding machine learning and deep learning, and exploring modern AI systems.</p>
+            <p>I believe the best way to learn is to build, test, improve, and explain. I'm especially interested in practical applications of AI, automation, and human-centred technology.</p>
+            <p><strong>Career direction:</strong> AI Engineer · Applied AI · Intelligent applications</p>
+          </div>
+          <div class="facts reveal">
+            <div class="fact"><b>B.Tech CSE</b><small>Third-year student</small></div>
+            <div class="fact"><b>8.27 / 10</b><small>Current CGPA</small></div>
+            <div class="fact"><b>AI & ML</b><small>Primary learning focus</small></div>
+            <div class="fact"><b>2028</b><small>Expected graduation</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="section-kicker">My toolkit</div><h2 class="section-title">Skills I'm growing.</h2></div>
+          <p class="section-intro">A snapshot of the technologies and areas I've worked with or am actively developing. This list is intentionally honest and can be updated as I progress.</p>
+        </div>
+        <div class="skill-groups">
+          <div class="panel skill-group reveal"><h3>Programming & foundations</h3><div class="chips"><span class="chip">Python · learning</span><span class="chip">Java</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript · learning</span><span class="chip">Data Structures</span></div></div>
+          <div class="panel skill-group reveal"><h3>AI & data</h3><div class="chips"><span class="chip">Machine Learning</span><span class="chip">Deep Learning · learning</span><span class="chip">Computer Vision</span><span class="chip">Generative AI</span><span class="chip">Prompting & APIs</span></div></div>
+          <div class="panel skill-group reveal"><h3>Tools & development</h3><div class="chips"><span class="chip">VS Code</span><span class="chip">Git & GitHub</span><span class="chip">Flask</span><span class="chip">MySQL</span><span class="chip">Supabase</span><span class="chip">Vercel</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="section-kicker">Selected work</div><h2 class="section-title">Projects & experiments.</h2></div>
+          <p class="section-intro">A selection of academic and personal projects. Select a category to filter, or open a project for more context.</p>
+        </div>
+        <div class="project-tools reveal" id="filters">
+          <button class="filter active" data-filter="all">All projects</button>
+          <button class="filter" data-filter="ai">AI & ML</button>
+          <button class="filter" data-filter="web">Web development</button>
+          <button class="filter" data-filter="software">Software</button>
+        </div>
+        <div class="projects" id="projectGrid">
+          <article class="project reveal" data-category="ai">
+            <div class="project-top"><div class="project-icon">🌱</div><span class="project-type">AI · AgriTech</span></div>
+            <h3>AgriSaarthi AI</h3>
+            <p>An AI-powered agriculture support concept designed to make crop guidance more accessible to farmers through conversational and visual experiences.</p>
+            <div class="chips"><span class="chip">AI integration</span><span class="chip">Vercel</span><span class="chip">Supabase · planned</span></div>
+            <button class="details-btn" data-project="agri">View project details ↗</button>
+          </article>
+          <article class="project reveal" data-category="software">
+            <div class="project-top"><div class="project-icon">🤖</div><span class="project-type">Automation · AI</span></div>
+            <h3>BLUE MOON</h3>
+            <p>A Python-first desktop assistant concept built around an AI brain that interprets intent, plans actions, uses tools, and verifies outcomes.</p>
+            <div class="chips"><span class="chip">Python</span><span class="chip">Automation</span><span class="chip">Voice & text</span></div>
+            <button class="details-btn" data-project="moon">View project details ↗</button>
+          </article>
+          <article class="project reveal" data-category="software">
+            <div class="project-top"><div class="project-icon">🧩</div><span class="project-type">Java · Database</span></div>
+            <h3>Mental Health Severity-Based Priority System</h3>
+            <p>An academic system concept that prioritises cases using severity and stability scores, with queue-based management.</p>
+            <div class="chips"><span class="chip">Java Swing</span><span class="chip">MySQL</span><span class="chip">JDBC</span><span class="chip">Queues</span></div>
+            <button class="details-btn" data-project="mental">View project details ↗</button>
+          </article>
+          <article class="project reveal" data-category="web">
+            <div class="project-top"><div class="project-icon">🏡</div><span class="project-type">Web · Full stack</span></div>
+            <h3>NearNest</h3>
+            <p>A rental discovery platform concept connecting tenants and landlords, with an initial focus on cities in Andhra Pradesh.</p>
+            <div class="chips"><span class="chip">Flask</span><span class="chip">MySQL</span><span class="chip">SQLite · planned</span></div>
+            <button class="details-btn" data-project="near">View project details ↗</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="section-kicker">The roadmap</div><h2 class="section-title">My learning journey.</h2></div>
+          <p class="section-intro">A work in progress — focused on building strong fundamentals before moving into more advanced AI engineering.</p>
+        </div>
+        <div class="panel reveal">
+          <div class="timeline">
+            <div class="timeline-item"><h3>Computer Science foundations</h3><p>Building understanding through programming, databases, data structures, and core CSE subjects.</p></div>
+            <div class="timeline-item"><h3>Machine learning & deep learning</h3><p>Strengthening Python, learning model fundamentals, and practising with data and computer vision projects.</p></div>
+            <div class="timeline-item"><h3>LLMs, RAG & AI applications</h3><p>Exploring transformers, retrieval-augmented generation, evaluation, and practical AI product development.</p></div>
+            <div class="timeline-item"><h3>AI engineering career</h3><p>Growing through meaningful projects, research exposure, internships, and interview preparation.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-box reveal">
+          <div class="section-kicker">Have an idea or opportunity?</div>
+          <h2 class="section-title">Let's build something meaningful.</h2>
+          <p>I'm open to connecting with fellow learners, collaborators, mentors, and teams working on interesting technology — especially AI and software projects.</p>
+          <div class="actions" style="justify-content:center">
+            <a class="btn primary" href="mailto:pavuluri.vennela8006@gmail.com">Email me ↗</a>
+            <button class="btn secondary" id="copyEmail">Copy email</button>
+          </div>
+          <p id="copyStatus" aria-live="polite" style="font-size:.8rem;margin-bottom:0"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="year"></span> Vennela Pavuluri. Built with curiosity and code.</span>
+    <div class="socials">
+      <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head"><h3 id="modalTitle">Project details</h3><button class="close" id="closeModal" aria-label="Close">×</button></div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // Personal details: replace these placeholders before publishing.
+    const EMAIL = "pavuluri.vennela8006@gmail.com";
+
+    const roles = ["Artificial Intelligence", "Machine Learning", "AI-powered products", "Software development"];
+    let roleIndex = 0;
+    const typedText = document.getElementById("typedText");
+    setInterval(() => {
+      roleIndex = (roleIndex + 1) % roles.length;
+      typedText.style.opacity = 0;
+      setTimeout(() => { typedText.textContent = roles[roleIndex]; typedText.style.opacity = 1; }, 220);
+    }, 2300);
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Theme switcher with browser preference as the initial setting.
+    const themeToggle = document.getElementById("themeToggle");
+    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+      document.body.classList.add("light");
+    }
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      themeToggle.textContent = document.body.classList.contains("light") ? "☾" : "☼";
+    });
+
+    // Mobile navigation.
+    const navLinks = document.getElementById("navLinks");
+    document.getElementById("menuToggle").addEventListener("click", () => navLinks.classList.toggle("open"));
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => navLinks.classList.remove("open")));
+
+    // Project filters.
+    document.querySelectorAll(".filter").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        const selected = button.dataset.filter;
+        document.querySelectorAll(".project").forEach(card => {
+          card.style.display = selected === "all" || card.dataset.category === selected ? "block" : "none";
+        });
+      });
+    });
+
+    // Project detail modal.
+    const projectInfo = {
+      agri: {
+        title: "AgriSaarthi AI",
+        body: `<p><strong>Purpose:</strong> Explore how AI can make agricultural information easier to access and understand.</p>
+          <ul><li>Concept includes multilingual farmer support and conversational guidance.</li><li>Explores crop image-based disease assistance and community features.</li><li>Deployment work has used Vercel; authentication and backend integrations are evolving.</li></ul>
+          <p><em>Portfolio note: add your live demo, repository, and the exact features you have completed before publishing.</em></p>`
+      },
+      moon: {
+        title: "BLUE MOON",
+        body: `<p><strong>Purpose:</strong> A JARVIS-style desktop automation assistant with a Python-first approach.</p>
+          <ul><li>Flow: user request → intent understanding → planning → tool execution → verification.</li><li>Designed for voice and text interaction.</li><li>Long-term direction includes research, file workflows, and desktop actions.</li></ul>
+          <p><em>Portfolio note: add a demo video or repository when available.</em></p>`
+      },
+      mental: {
+        title: "Mental Health Severity-Based Priority System",
+        body: `<p><strong>Purpose:</strong> An academic project exploring priority-based case management.</p>
+          <ul><li>Built with Java Swing, MySQL, and JDBC.</li><li>Uses queue-based data structures to manage priority.</li><li>Priority score explored: (Severity Score × 2) + (6 − Stability Score).</li></ul>
+          <p><em>Describe this as a prioritisation prototype, not a diagnostic or clinical tool.</em></p>`
+      },
+      near: {
+        title: "NearNest",
+        body: `<p><strong>Purpose:</strong> A rental discovery platform concept for tenants and landlords.</p>
+          <ul><li>Role-based direction for tenant and landlord experiences.</li><li>Initial geographic focus: Vijayawada, Visakhapatnam, and Guntur.</li><li>Explored Flask with MySQL, with SQLite considered for a lightweight setup.</li></ul>
+          <p><em>Portfolio note: add screenshots, live demo, and repository details when ready.</em></p>`
+      }
+    };
+    const modal = document.getElementById("projectModal");
+    document.querySelectorAll(".details-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        const data = projectInfo[button.dataset.project];
+        document.getElementById("modalTitle").textContent = data.title;
+        document.getElementById("modalBody").innerHTML = data.body;
+        modal.classList.add("show");
+      });
+    });
+    function closeModal() { modal.classList.remove("show"); }
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    modal.addEventListener("click", event => { if (event.target === modal) closeModal(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") closeModal(); });
+
+    // Copy-to-clipboard contact action.
+    document.getElementById("copyEmail").addEventListener("click", async () => {
+      const status = document.getElementById("copyStatus");
+      try {
+        await navigator.clipboard.writeText(EMAIL);
+        status.textContent = "Email address copied.";
+      } catch {
+        status.textContent = "Copy unavailable — please use the email link.";
+      }
+    });
+
+    // Reveal sections as they enter the viewport.
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+  </script>
+</body>
+</html>
